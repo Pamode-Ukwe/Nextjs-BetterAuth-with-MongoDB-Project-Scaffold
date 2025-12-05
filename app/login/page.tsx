@@ -41,7 +41,7 @@ export default function LoginPage() {
       {
         email: values.email,
         password: values.password,
-        callbackURL: "/verified",
+        callbackURL: "/testerr",
       },
       {
         onRequest: () => {
@@ -49,7 +49,7 @@ export default function LoginPage() {
         },
         onSuccess: () => {
           toast.success("Logged in successfully!");
-          router.push("/verified");
+          router.push("/testerr");
         },
         onError: (ctx) => {
           toast.error(ctx.error.message);
@@ -62,7 +62,7 @@ export default function LoginPage() {
   const handleLoginWithGoogle = async () => {
     await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/verified",
+      callbackURL: "/testerr",
     });
   };
 

@@ -50,7 +50,7 @@ export default function SignUpPage() {
         email: values.email,
         password: values.password,
         name: values.name,
-        callbackURL: "/verified",
+        callbackURL: "/testerr",
       },
       {
         onRequest: () => {
@@ -58,10 +58,10 @@ export default function SignUpPage() {
         },
         onSuccess: () => {
           toast.success("Successful!");
-          router.push("/verified");
+          router.push("/testerr");
         },
         onError: (ctx) => {
-          toast.error(ctx.error.message || "Account not created");
+          toast.error(ctx.error.name || "Account already exists");
         },
       }
     );
@@ -72,7 +72,7 @@ export default function SignUpPage() {
   const handleLoginWithGoogle = async () => {
     await authClient.signIn.social({
       provider: "google",
-      callbackURL: "/verified",
+      callbackURL: "/testerr",
     });
   };
 
